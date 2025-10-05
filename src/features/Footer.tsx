@@ -134,40 +134,40 @@ export default function Footer({
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {/* Salamanca */}
                 <div className="flex flex-col items-center md:items-start gap-3">
-                  <h5 className="text-primary-default text-base font-semibold tracking-[1px] uppercase">
+                  <h5 className="text-primary-default text-base font-semibold tracking-[1px] uppercase text-center md:text-left">
                     {ourLocations[0].officeName}
                   </h5>
-                  <div className="flex flex-col gap-1">
-                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]">{labels.address}</p>
-                    <p className="text-white text-sm">{ourLocations[0].fullAddress}</p>
-                    <p className="text-white text-sm">{ourLocations[0].officeName}, {ourLocations[0].country}</p>
+                  <div className="flex flex-col gap-1 items-center md:items-start w-full" style={{ textAlign: 'center' }}>
+                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]" style={{ textAlign: 'center' }}>{labels.address}</p>
+                    <p className="text-white text-sm" style={{ textAlign: 'center' }}>{ourLocations[0].fullAddress}</p>
+                    <p className="text-white text-sm" style={{ textAlign: 'center' }}>{ourLocations[0].officeName}, {ourLocations[0].country}</p>
                   </div>
                 </div>
 
                 {/* Las Palmas */}
                 <div className="flex flex-col items-center md:items-start gap-3">
-                  <h5 className="text-primary-default text-base font-semibold tracking-[1px] uppercase">
+                  <h5 className="text-primary-default text-base font-semibold tracking-[1px] uppercase text-center md:text-left">
                     Las Palmas
                   </h5>
-                  <div className="flex flex-col gap-1">
-                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]">{labels.address}</p>
-                    <p className="text-white text-sm">{ourLocations[1].fullAddress}</p>
-                    <p className="text-white text-sm">{ourLocations[1].officeName}, {ourLocations[1].country}</p>
+                  <div className="flex flex-col gap-1 items-center md:items-start w-full" style={{ textAlign: 'center' }}>
+                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]" style={{ textAlign: 'center' }}>{labels.address}</p>
+                    <p className="text-white text-sm" style={{ textAlign: 'center' }}>{ourLocations[1].fullAddress}</p>
+                    <p className="text-white text-sm" style={{ textAlign: 'center' }}>{ourLocations[1].officeName}, {ourLocations[1].country}</p>
                   </div>
                 </div>
 
                 {/* Contact (shared for both locations) */}
                 <div className="flex flex-col items-center md:items-start gap-3">
-                  <h5 className="text-primary-default text-base font-semibold tracking-[1px] uppercase">
+                  <h5 className="text-primary-default text-base font-semibold tracking-[1px] uppercase text-center md:text-left">
                     Contacto
                   </h5>
-                  <div className="flex flex-col gap-1">
-                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]">{labels.phone}</p>
-                    <p className="text-white text-sm">{ourLocations[0].phone}</p>
+                  <div className="flex flex-col gap-1 items-center md:items-start w-full" style={{ textAlign: 'center' }}>
+                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]" style={{ textAlign: 'center' }}>{labels.phone}</p>
+                    <p className="text-white text-sm" style={{ textAlign: 'center' }}>{ourLocations[0].phone}</p>
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]">{labels.email}</p>
-                    <p className="text-white text-sm break-all">{ourLocations[0].email}</p>
+                  <div className="flex flex-col gap-1 items-center md:items-start w-full" style={{ textAlign: 'center' }}>
+                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]" style={{ textAlign: 'center' }}>{labels.email}</p>
+                    <p className="text-white text-sm break-all" style={{ textAlign: 'center' }}>{ourLocations[0].email}</p>
                   </div>
                 </div>
               </div>

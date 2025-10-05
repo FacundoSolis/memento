@@ -80,14 +80,14 @@ export default function Location({
               className="relative z-10 text-gray-800 h-full flex flex-col justify-center items-center gap-8 px-6 text-center
                 md:text-start md:items-start md:w-fit md:mx-auto xl:text-start xl:px-8 xl:gap-10"
             >
-              <div className="text-center md:text-left">
+              <div className="text-center md:text-left w-full">
                 <h2 className="text-primary-default text-4xl md:text-5xl font-bold mb-4">
                   {location.officeName}
                 </h2>
               </div>
 
               <div
-                className="flex flex-col gap-6 w-full"
+                className="flex flex-col gap-6 w-full items-center md:items-start"
               >
                 <LocationInfo 
                   onFooter={false} 

@@ -114,7 +114,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="scroll-smooth" suppressHydrationWarning={true}>
+      <body className="scroll-smooth pb-20" suppressHydrationWarning={true}>
         <AuthProvider>
           <AlertProvider>
             <div className={`${jostFont.variable} font-primary`}>
@@ -175,7 +175,7 @@ export default async function RootLayout({
               </div>
 
               <Footer
-                classes="relative overflow-hidden translate-y-24 xl:translate-y-32 pt-64 xl:pt-72"
+                classes="relative translate-y-24 xl:translate-y-32 pt-64 xl:pt-72"
                 data={translatedFooterData}
                 labels={{
                   address: messages?.Footer?.Address ?? 'Dirección',
