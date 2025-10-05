@@ -1,0 +1,170 @@
+{
+  "Common": {
+    "Language": "Idioma",
+    "English": "Inglés",
+    "Spanish": "Español"
+  },
+  "Header": {
+    "Nav": {
+      "OurCompany": "Nuestra Agencia",
+      "Locations": "Ubicaciones",
+      "Contact": "Contacto"
+    },
+    "CTA": {
+      "SignIn": "Iniciar sesión",
+      "SignUp": "Crear cuenta",
+      "SignOut": "Cerrar sesión",
+      "Account": "Mi cuenta"
+    }
+  },
+  "Home": {
+    "Hero": {
+      "Heading": "Diseñamos webs que venden, no solo que se ven bien.",
+      "Description": "En Memento transformamos páginas comunes en experiencias digitales que generan confianza, posicionan tu marca y convierten visitas en clientes. Cada detalle está pensado para lograr resultados reales.",
+      "Button": "Descubre cómo lo hacemos"
+    },
+    "Services": {
+      "WebDesign": "Diseño Web Estratégico",
+      "AppDesign": "Diseño de Aplicaciones",
+      "GraphicDesign": "Branding y Contenido Visual",
+      "Projects": "Proyectos"
+    },
+    "Values": {
+      "Passionate": {
+        "Title": "Estrategia con propósito",
+        "Description": "Cada web nace de una idea clara: ayudarte a vender más y comunicar mejor. No diseñamos por estética, sino para cumplir objetivos concretos."
+      },
+      "Resourceful": {
+        "Title": "Resultados medibles",
+        "Description": "Aplicamos una metodología ágil y basada en datos para crear proyectos que conectan con tu público y hacen crecer tu negocio."
+      },
+      "Friendly": {
+        "Title": "Cercanos y humanos",
+        "Description": "Creemos en construir relaciones reales con nuestros clientes. Te acompañamos en cada paso para que sientas tu proyecto tan tuyo como nuestro."
+      }
+    }
+  },
+  "TopBar": {
+    "SignIn": "Iniciar sesión",
+    "SignUp": "Crear cuenta",
+    "SignOut": "Cerrar sesión",
+    "Account": "Mi cuenta"
+  },
+  "Auth": {
+    "Email": "Correo electrónico",
+    "Password": "Contraseña",
+    "ConfirmPassword": "Confirmar contraseña",
+    "Cancel": "Cancelar",
+    "PleaseWait": "Por favor espera…",
+    "CreateAccount": "Crear cuenta",
+    "SigningIn": "Iniciando sesión…",
+    "CreatingAccount": "Creando cuenta…"
+  },
+  "Contact": {
+    "Heading": "Hablemos de tu proyecto",
+    "Description": "¿Listo para llevar tu marca al siguiente nivel? Cuéntanos tu idea y te ayudaremos a convertirla en una estrategia digital que atraiga, conecte y venda. En Memento, creamos webs con propósito.",
+    "Form": {
+      "Name": "Nombre",
+      "Email": "Correo electrónico",
+      "Phone": "Teléfono",
+      "Message": "Mensaje",
+      "Submit": "Enviar",
+      "Placeholders": {
+        "Name": "Juan Pérez",
+        "Email": "juan@gmail.com",
+        "Phone": "+34 600 123 456",
+        "Message": "¿Cómo podemos ayudarte?"
+      }
+    }
+  },
+  "About": {
+    "Hero": {
+      "Heading": "Sobre Memento",
+      "Description": "Somos una agencia digital que combina diseño, estrategia y psicología para crear webs que convierten. Ayudamos a marcas a comunicar su valor, conectar con su público y crecer de forma sostenible."
+    },
+    "WorldClassTalent": {
+      "Title": "Equipo creativo y estratégico",
+      "Description": "Somos diseñadores, desarrolladores y estrategas apasionados por el detalle. Cada proyecto se construye desde la investigación y la intención: qué mensaje debe transmitir y qué acción debe provocar."
+    },
+    "RealDeal": {
+      "Title": "Compromiso real",
+      "Description": "Nos involucramos como parte de tu equipo. Entendemos tus metas, tus desafíos y construimos soluciones que generan impacto y resultados medibles."
+    }
+  },
+  "Locations": {
+    "Heading": "Nuestras ubicaciones",
+    "SeeLocation": "Ver ubicación",
+    "Address": "Dirección",
+    "Contact": "Contacto",
+    "Salamanca": {
+      "Title": "Salamanca",
+      "Address1": "Calle Viilalar 6",
+      "Address2": "Salamanca, España",
+      "Phone": "+34 601235967",
+      "Email": "mementoinfodesign@gmail.com"
+    },
+    "Las Palmas de Gran Canaria": {
+      "Title": "Las Palmas de Gran Canaria",
+      "Address1": "Calle Albareda 77",
+      "Address2": "Las Palmas, España",
+      "Phone": "+34 601235967",
+      "Email": "mementoinfodesign@gmail.com"
+    }
+  },
+  "Projects": {
+    "ViewProject": "Ver proyecto",
+    "Projects": "Proyectos",
+    "WebDesign": {
+      "Title": "Diseño Web",
+      "Description": "Creamos sitios que inspiran confianza y convierten visitas en oportunidades. Diseño atractivo con estructura estratégica.",
+      "Iroko Restaurante": "Restaurante mediterráneo moderno con diseño elegante y sistema de reservas online",
+      "Koma Sushi": "Restaurante de sushi contemporáneo con escaparate de menú y plataforma de delivery", 
+      "Can Gavella": "Restaurante frente al mar que muestra cocina mediterránea y experiencia gastronómica junto a la playa",
+      "Gtp Lux": "Aplicación de reservas de yates de lujo donde puedes reservar embarcaciones premium directamente desde la web",
+      "Esimplanner": "Plataforma global de eSIM ofreciendo soluciones de conectividad instantánea para viajeros internacionales",
+      "Enjoy Grupo": "Sitio web de grupo de restaurantes y bares con múltiples locales y experiencias de entretenimiento"
+    },
+    "AppDesign": {
+      "Title": "Diseño de Aplicaciones",
+      "Description": "Diseñamos experiencias móviles intuitivas, modernas y alineadas con los objetivos de tu marca.",
+      "Bookly": "App de reservas inteligentes que pone tu tiempo bajo control con reservas instantáneas",
+      "Fit": "App de fitness y bienestar que te ayuda a entrenar, comer y progresar a tu manera",
+      "ShopMe": "App de compras personalizadas que te permite comprar lo que te inspira con experiencia sin fricciones",
+      "Eatify": "App de comida y delivery que trae tu comida favorita sin esperas",
+      "MindBox": "App de productividad que organiza tus ideas y libera tu mente",
+      "Voyago": "App de viajes que te ayuda a descubrir experiencias que te cambian y viajar diferente",
+      "BooklyTitle": "Bookly",
+      "FitTitle": "Fit",
+      "ShopMeTitle": "ShopMe",
+      "EatifyTitle": "Eatify",
+      "MindBoxTitle": "MindBox",
+      "VoyagoTitle": "Voyago"
+    },
+    "GraphicDesign": {
+      "Title": "Diseño Gráfico y Branding",
+      "Description": "Creamos identidades visuales coherentes y memorables que posicionan tu marca y comunican su esencia.",
+      "Change": "Portada de libro diseñada para 'Cambio', de Tim Brown",
+      "BoxedWater": "Concepto de packaging minimalista para Boxed Water",
+      "Science": "Póster colaborativo creado junto al proyecto Arte y Ciencia",
+      "ChangeTitle": "Cambio",
+      "BoxedWaterTitle": "Boxed Water",
+      "ScienceTitle": "¡Ciencia!"
+    }
+  },
+  "Footer": {
+    "CTA": {
+      "Heading": "Hablemos de tu proyecto",
+      "Description": "Queremos ayudarte a crear una web que te represente y venda por ti. Cuéntanos tu idea y te mostraremos cómo convertirla en resultados.",
+      "Button": "Contactar ahora"
+    },
+    "Address": "Dirección",
+    "Phone": "Teléfono", 
+    "Email": "Email",
+    "FollowUs": "Síguenos",
+    "Address1": "Oficina Central Memento",
+    "Address2": "Calle Mayor 45",
+    "Address3": "Madrid, España",
+    "Contact": "Contacto (Oficina Central)",
+    "ContactTitle": "Contacto"
+  }
+}

@@ -1,5 +1,5 @@
-import logoSrcDark from 'public/assets/shared/desktop/logo-dark.png';
-import logoSrcLight from 'public/assets/shared/desktop/logo-light.png';
+import logoSrcDark from 'public/assets/shared/desktop/LogoMemento(nofondo).png';
+import logoSrcLight from 'public/assets/shared/desktop/LogoMemento(nofondo).png';
 
 import heroBgImageDisk from 'public/assets/home/desktop/bg-pattern-hero-home.svg';
 import heroImage from 'public/assets/home/desktop/image-hero-phone.png';
@@ -12,13 +12,8 @@ import bgPatternProjectIntro from 'public/assets/app-design/desktop/bg-pattern-i
 import australiaImage from 'public/assets/shared/desktop/illustration-australia.svg';
 import canadaImage from 'public/assets/shared/desktop/illustration-canada.svg';
 import ukImage from 'public/assets/shared/desktop/illustration-united-kingdom.svg';
-
-import canadaMapImageTab from 'public/assets/locations/tablet/image-map-canada.png';
-import australiaMapImageTab from 'public/assets/locations/tablet/image-map-australia.png';
-import ukMapImageTab from 'public/assets/locations/tablet/image-map-uk.png';
-import canadaMapImageDesk from 'public/assets/locations/desktop/image-map-canada.png';
-import australiaMapImageDesk from 'public/assets/locations/desktop/image-map-australia.png';
-import ukMapImageDesk from 'public/assets/locations/desktop/image-map-united-kingdom.png';
+import salamancaImage from 'public/assets/about/nuevas/salamanca.jpeg';
+import laspalmasImage from 'public/assets/about/nuevas/Laspalmas.jpeg';
 
 export const navListItems = ['Our Company', 'locations', 'Contact'];
 export const logoSrc = logoSrcDark;
@@ -61,34 +56,22 @@ export const valuesData = [
 // Our Locations Mock data example
 export const ourLocations = [
   {
-    country: 'Canada',
-    officeName: 'Designo Central Office',
-    fullAddress: '3886 Wellington Street Toronto, Ontario M9C 3J5',
-    phone: 'P : +1 253-863-8967',
-    email: 'M : contact@designo.co',
-    image: canadaImage,
-    mapImageTab: canadaMapImageTab,
-    mapImageDesk: canadaMapImageDesk,
+    country: 'España',
+    officeName: 'Salamanca',
+    fullAddress: 'Calle Viilalar 6',
+    phone: '+34 601235967',
+    email: 'mementoinfodesign@gmail.com',
+    image: salamancaImage,
+
   },
   {
-    country: 'Australia',
-    officeName: 'Designo AU Office',
-    fullAddress: '19 Balonne Street New South Wales 2443',
-    phone: 'P : (02) 6720 9092',
-    email: 'M : contact@designo.au',
-    image: australiaImage,
-    mapImageTab: australiaMapImageTab,
-    mapImageDesk: australiaMapImageDesk,
-  },
-  {
-    country: 'United Kingdom',
-    officeName: 'Designo UK Office',
-    fullAddress: '13 Colorado Way Rhyd-y-fro SA8 9GA',
-    phone: 'P : 078 3115 1400',
-    email: 'M : contact@designo.au',
-    image: ukImage,
-    mapImageTab: ukMapImageTab,
-    mapImageDesk: ukMapImageDesk,
+    country: 'España',
+    officeName: 'Las Palmas de Gran Canaria',
+    fullAddress: 'Calle Albareda 77',
+    phone: '+34 601235967',
+    email: 'mementoinfodesign@gmail.com',
+    image: laspalmasImage,
+
   },
 ];
 
@@ -107,32 +90,32 @@ export const footerData = {
   mainLocation: ourLocations[0],
   socialMediaIcons: [
     {
-      iconSrc: 'assets/shared/desktop/icon-facebook.svg',
+      iconSrc: '/assets/shared/desktop/icon-facebook.svg',
       altText: 'facebook',
       link: 'https://www.facebook.com/',
     },
     {
-      iconSrc: 'assets/shared/desktop/icon-twitter.svg',
+      iconSrc: '/assets/shared/desktop/icon-twitter.svg',
       altText: 'twitter',
       link: 'https://twitter.com/',
     },
     {
-      iconSrc: 'assets/shared/desktop/icon-instagram.svg',
+      iconSrc: '/assets/shared/desktop/icon-instagram.svg',
       altText: 'instagram',
       link: 'https://www.instagram.com/',
     },
     {
-      iconSrc: 'assets/shared/desktop/icon-pinterest.svg',
+      iconSrc: '/assets/shared/desktop/icon-pinterest.svg',
       altText: 'pinterest',
       link: 'https://www.pinterest.com/',
     },
     {
-      iconSrc: 'assets/shared/desktop/icon-youtube.svg',
+      iconSrc: '/assets/shared/desktop/icon-youtube.svg',
       altText: 'youtube',
       link: 'https://www.youtube.com/',
     },
   ],
-  footerCopyright: `© Designo 2023 - ${new Date().getFullYear()}. All rights reserved.`,
+  footerCopyright: `© Memento Design 2023 - ${new Date().getFullYear()}. All rights reserved.`,
 };
 
 // Projects Mock data example
@@ -148,40 +131,46 @@ export const projectsData = [
     imageDeskSmall: '/assets/home/desktop/image-web-design-small.jpg',
     projects: [
       {
-        title: 'Express',
-        description: 'A multi-carrier shipping website for ecommerce businesses',
-        image: '/assets/web-design/desktop/image-express.jpg',
-        imageAlt: 'Express',
+        title: 'Iroko Restaurante',
+        description: 'Modern Mediterranean restaurant website with elegant design and online reservation system',
+        image: '/assets/web-design/desktop/iroko-banner.png',
+        imageAlt: 'Iroko Restaurante',
+        link: 'https://irokomallorca.com/es/',
       },
       {
-        title: 'Transfer',
-        description: 'Site for low-cost money transfers and sending money within seconds',
-        image: '/assets/web-design/desktop/image-transfer.jpg',
-        imageAlt: 'Transfer',
+        title: 'Koma Sushi',
+        description: 'Contemporary sushi restaurant website featuring menu showcase and delivery platform',
+        image: '/assets/web-design/desktop/koma-sushi.png',
+        imageAlt: 'Koma Sushi',
+        link: 'https://www.komasushi.es/',
       },
       {
-        title: 'Photon',
-        description: 'A state-of-the-art music player with high-resolution audio and DSP effects',
-        image: '/assets/web-design/desktop/image-photon.jpg',
-        imageAlt: 'Photon',
+        title: 'Can Gavella',
+        description: 'Beachfront restaurant website showcasing Mediterranean cuisine and seaside dining experience',
+        image: '/assets/web-design/desktop/cangavella.jpg',
+        imageAlt: 'Can Gavella',
+        link: 'https://www.cangavella.com/',
       },
       {
-        title: 'Builder',
-        description: 'Connects users with local contractors based on their location',
-        image: '/assets/web-design/desktop/image-builder.jpg',
-        imageAlt: 'Builder',
+        title: 'Gtp Lux',
+        description: 'Luxury yacht booking app where you can reserve premium boats directly from the website',
+        image: '/assets/web-design/desktop/gtplux.png',
+        imageAlt: 'Gtp Lux',
+        link: 'https://www.gtplux.com/es',
       },
       {
-        title: 'Blogr',
-        description: 'Blogr is a platform for creating an online blog or publication',
-        image: '/assets/web-design/desktop/image-blogr.jpg',
-        imageAlt: 'Blogr',
+        title: 'Esimplanner',
+        description: 'Global eSIM platform offering instant connectivity solutions for worldwide travelers',
+        image: '/assets/web-design/desktop/esimplanner.png',
+        imageAlt: 'Esimplanner',
+        link: 'https://esimplanner.com/es/',
       },
       {
-        title: 'Camp',
-        description: 'Get expert training in coding, data, design, and digital marketing',
-        image: '/assets/web-design/desktop/image-camp.jpg',
-        imageAlt: 'Camp',
+        title: 'Enjoy Grupo',
+        description: 'Restaurant and bar group website featuring multiple venues and entertainment experiences',
+        image: '/assets/web-design/desktop/enjoy-banner.png',
+        imageAlt: 'Enjoy Grupo',
+        link: 'https://enjoygroup.es/elchiringuito/',
       },
     ],
   },
@@ -195,34 +184,40 @@ export const projectsData = [
     imageDesk: '/assets/home/desktop/image-app-design.jpg',
     projects: [
       {
-        title: 'Airfilter',
-        description: 'Solving the problem of poor indoor air quality by filtering the air',
-        image: '/assets/app-design/desktop/image-airfilter.jpg',
-        imageAlt: 'Airfilter',
+        title: 'Bookly',
+        description: 'Smart booking app that puts your time under control with instant reservations',
+        image: '/assets/app-design/mockup/Bookly.png',
+        imageAlt: 'Bookly App',
       },
       {
-        title: 'Eyecam',
-        description: 'Product that lets you edit your favorite photos and videos at any time',
-        image: '/assets/app-design/desktop/image-eyecam.jpg',
-        imageAlt: 'Eyecam',
+        title: 'Fit',
+        description: 'Fitness and wellness app that helps you train, eat, and progress your way',
+        image: '/assets/app-design/mockup/Fit.png',
+        imageAlt: 'Fit App',
       },
       {
-        title: 'Faceit',
-        description: 'Get to meet your favorite internet superstar with the faceit app',
-        image: '/assets/app-design/desktop/image-faceit.jpg',
-        imageAlt: 'Faceit',
+        title: 'ShopMe',
+        description: 'Personalized shopping app that lets you buy what inspires you with frictionless experience',
+        image: '/assets/app-design/mockup/Shop.png',
+        imageAlt: 'ShopMe App',
       },
       {
-        title: 'Todo',
-        description: 'A todo app that features cloud sync with light and dark mode',
-        image: '/assets/app-design/desktop/image-todo.jpg',
-        imageAlt: 'Todo',
+        title: 'Eatify',
+        description: 'Food delivery app that brings your favorite meals without waiting',
+        image: '/assets/app-design/mockup/Eatify.png',
+        imageAlt: 'Eatify App',
       },
       {
-        title: 'Loopstudios',
-        description: 'A VR experience app made for Loopstudios',
-        image: '/assets/app-design/desktop/image-loopstudios.jpg',
-        imageAlt: 'Loopstudios',
+        title: 'MindBox',
+        description: 'Productivity app that organizes your ideas and frees your mind',
+        image: '/assets/app-design/mockup/Mindbox.png',
+        imageAlt: 'MindBox App',
+      },
+      {
+        title: 'Voyago',
+        description: 'Travel app that helps you discover life-changing experiences and travel differently',
+        image: '/assets/app-design/mockup/Voyago.png',
+        imageAlt: 'Voyago App',
       },
     ],
   },
@@ -236,20 +231,20 @@ export const projectsData = [
     imageDesk: '/assets/home/desktop/image-graphic-design.jpg',
     projects: [
       {
-        title: 'Tim Brown',
-        description: 'A book cover designed for Tim Brown’s new release, ‘Change’',
+        title: 'Change',
+        description: 'Book cover designed for "Change", by Tim Brown',
         image: '/assets/graphic-design/desktop/image-change.jpg',
-        imageAlt: 'Tim Brown',
+        imageAlt: 'Change Book Cover',
       },
       {
         title: 'Boxed Water',
-        description: 'A simple packaging concept made for Boxed Water',
+        description: 'Minimalist packaging concept for Boxed Water',
         image: '/assets/graphic-design/desktop/image-boxed-water.jpg',
         imageAlt: 'Boxed Water',
       },
       {
         title: 'Science!',
-        description: 'A poster made in collaboration with the Federal Art Project',
+        description: 'Collaborative poster created together with the Art and Science project',
         image: '/assets/graphic-design/desktop/image-science.jpg',
         imageAlt: 'Science!',
       },
@@ -263,9 +258,9 @@ export const aboutData = {
     heading: 'About Us',
     description:
       'Founded in 2010, we are a creative agency that produces lasting results for our clients. We’ve partnered with many startups, corporations, and nonprofits alike to craft designs that make real impact. We’re always looking forward to creating brands, products, and digital experiences that connect with our clients’ audiences.',
-    imageMob: '/assets/about/mobile/image-about-hero.jpg',
-    imageTab: '/assets/about/tablet/image-about-hero.jpg',
-    imageDesk: '/assets/about/desktop/image-about-hero.jpg',
+    imageMob: '/assets/about/nuevas/studio.jpg',
+    imageTab: '/assets/about/nuevas/studio.jpg',
+    imageDesk: '/assets/about/nuevas/studio.jpg',
     bgSmall: bgPatternOneCircleSmall,
     bgLarge: heroBgImageDisk,
   },
@@ -275,9 +270,9 @@ export const aboutData = {
       'We are a crew of strategists, problem-solvers, and technologists. Every design is thoughtfully crafted from concept to launch, ensuring success in its given market. We are constantly updating our skills in a myriad of platforms.',
     description2:
       'Our team is multi-disciplinary and we are not merely interested in form — content and meaning are just as important. We give great importance to craftsmanship, service, and prompt delivery. Clients have always been impressed with our high-quality outcomes that encapsulates their brand’s story and mission.',
-    imageMob: '/assets/about/mobile/image-world-class-talent.jpg',
-    imageTab: '/assets/about/tablet/image-world-class-talent.jpg',
-    imageDesk: '/assets/about/desktop/image-world-class-talent.jpg',
+    imageMob: '/assets/about/nuevas/equipo.jpg',
+    imageTab: '/assets/about/nuevas/equipo.jpg',
+    imageDesk: '/assets/about/nuevas/equipo.jpg',
   },
   ourDeal: {
     heading: 'The real deal',
@@ -285,9 +280,9 @@ export const aboutData = {
       'As strategic partners in our clients’ businesses, we are ready to take on any challenge as our own. Solving real problems require empathy and collaboration, and we strive to bring a fresh perspective to every opportunity. We make design and technology more accessible and give you tools to measure success.',
     description2:
       'We are visual storytellers in appealing and captivating ways. By combining business and marketing strategies, we inspire audiences to take action and drive real results.',
-    imageMob: '/assets/about/mobile/image-real-deal.jpg',
-    imageTab: '/assets/about/tablet/image-real-deal.jpg',
-    imageDesk: '/assets/about/desktop/image-real-deal.jpg',
+    imageMob: '/assets/about/nuevas/studio.jpg',
+    imageTab: '/assets/about/nuevas/studio.jpg',
+    imageDesk: '/assets/about/nuevas/studio.jpg',
   },
 };
 

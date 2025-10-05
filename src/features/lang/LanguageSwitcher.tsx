@@ -7,9 +7,9 @@ export default function LanguageSwitcher() {
   const router = useRouter();
   const pathname = usePathname();
 
-  function switchLocale(nextLocale: 'en' | 'ar') {
+  function switchLocale(nextLocale: 'en' | 'es') {
     const parts = pathname.split('/');
-    if (parts[1] === 'en' || parts[1] === 'ar') {
+    if (parts[1] === 'en' || parts[1] === 'es') {
       parts[1] = nextLocale;
     } else {
       parts.splice(1, 0, nextLocale);
@@ -18,7 +18,7 @@ export default function LanguageSwitcher() {
     router.push(nextPath);
   }
 
-  const current = pathname.startsWith('/ar') ? 'ar' : 'en';
+  const current = pathname.startsWith('/es') ? 'es' : 'en';
 
   return (
     <div className="inline-flex rounded-md border border-light-grey overflow-hidden">
@@ -32,13 +32,13 @@ export default function LanguageSwitcher() {
         EN
       </button>
       <button
-        onClick={() => switchLocale('ar')}
+        onClick={() => switchLocale('es')}
         className={`px-3 py-1 text-xs uppercase tracking-[2px] ${
-          current === 'ar' ? 'bg-primary-default text-white' : 'text-dark-grey hover:bg-light-grey'
+          current === 'es' ? 'bg-primary-default text-white' : 'text-dark-grey hover:bg-light-grey'
         }`}
-        aria-pressed={current === 'ar'}
+        aria-pressed={current === 'es'}
       >
-        AR
+        ES
       </button>
     </div>
   );

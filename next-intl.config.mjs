@@ -1,4 +1,4 @@
 export default {
-  locales: ['en', 'ar'],
+  locales: ['en', 'es'],
   defaultLocale: 'en',
 };

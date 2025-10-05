@@ -8,7 +8,15 @@ import { Section } from '@/components/layout';
 import type { LocationData } from '@/types/locations';
 import { scrollIntoView } from '@/utils/scrollIntoView';
 
-export default function Location({ location, index }: { location: LocationData; index: number }) {
+export default function Location({ 
+  location, 
+  index,
+  labels = { address: 'Dirección', contact: 'Contacto' }
+}: { 
+  location: LocationData & { addressData?: { street: string; city: string } }; 
+  index: number;
+  labels?: { address: string; contact: string };
+}) {
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
 
   const handleSetLocation = (loc: string) => {
@@ -26,65 +34,67 @@ export default function Location({ location, index }: { location: LocationData; 
 
   return (
     <Section
-      dataSection={location.country.toLowerCase().replace(' ', '-')}
-      id={location.country.toLowerCase().replace(' ', '-')}
+      dataSection={location.officeName.toLowerCase().replace(/\s+/g, '-')}
+      id={location.officeName.toLowerCase().replace(/\s+/g, '-')}
     >
       <div className="container">
         <div
           className={`col-start-0 col-span-12 
               w-full h-full overflow-hidden flex flex-col
               md:col-start-2 md:col-span-10 md:rounded-2xl
-              xl:col-start-0 xl:col-span-12 xl:gap-8
-              ${index === 1 ? 'xl:flex-row' : 'xl:flex-row-reverse'}`}
+              xl:col-start-0 xl:col-span-12 xl:gap-8 xl:flex-row`}
         >
-          {/* Map Image */}
-          <picture className="relative z-10 w-full h-auto xl:max-w-fit">
+          {/* Location Image */}
+          <div className="relative w-full xl:w-1/2">
             <Image
-              className="w-full h-[326px] max-h-auto
-                  md:rounded-t-xl xl:rounded-xl xl:w-fit xl:max-w-[350px]"
-              src={location.mapImageTab}
+              className="w-full h-[300px] object-cover
+                  md:rounded-t-xl xl:rounded-l-xl xl:rounded-tr-none xl:h-full"
+              src={location.image}
               priority
-              alt="A beautiful background circle"
+              width={600}
+              height={400}
+              alt={`Vista de ${location.officeName}, ${location.country}`}
             />
-          </picture>
+          </div>
 
           {/* Location Details */}
           <div
-            className="relative h-[385px] bg-primary-default/10
-                md:rounded-b-xl overflow-hidden xl:rounded-xl xl:flex-1 xl:h-auto"
+            className="relative h-[385px] bg-gradient-to-br from-primary-default/20 via-primary-default/10 to-primary-default/5 xl:w-1/2
+                md:rounded-b-xl xl:rounded-r-xl xl:rounded-bl-none overflow-hidden xl:flex-1 xl:h-full
+                shadow-xl backdrop-blur-sm border border-white/20"
           >
             {/* background image */}
             <picture
-              className="absolute top-[-20%] left-[0%] w-fit h-auto
-                  md:top-[10%] md:flex md:h-fit"
+              className="absolute top-[-20%] right-[10%] w-fit h-auto opacity-60
+                  md:top-[5%] md:right-[5%] md:flex md:h-fit"
             >
               <Image
-                className="min-w-[292px] min-h-[292px]"
+                className="min-w-[200px] min-h-[200px] max-w-[250px] max-h-[250px]"
                 src={bgCirlceSmall}
                 priority
-                alt="A beautiful background circle"
-              />
-              <Image
-                className="hidden md:block min-w-[292px] min-h-[292px]"
-                src={bgCirlceSmall}
-                priority
-                alt="A beautiful background circle"
+                alt="Decorative background pattern"
               />
             </picture>
 
             <div
-              className="text-black h-full flex flex-col justify-center items-center gap-8 px-4 text-center
-                md:text-start md:items-start md:w-fit md:mx-auto xl:text-start"
+              className="relative z-10 text-gray-800 h-full flex flex-col justify-center items-center gap-8 px-6 text-center
+                md:text-start md:items-start md:w-fit md:mx-auto xl:text-start xl:px-8 xl:gap-10"
             >
-              <h2 className="text-primary-default text-3xl md:text-4xl md:text-start">
-                {location.country}
-              </h2>
+              <div className="text-center md:text-left">
+                <h2 className="text-primary-default text-4xl md:text-5xl font-bold mb-4">
+                  {location.officeName}
+                </h2>
+              </div>
 
               <div
-                className="flex flex-col items-center gap-8 
-                    md:gap-12 md:flex-row"
+                className="flex flex-col gap-6 w-full"
               >
-                <LocationInfo onFooter={false} location={location} />
+                <LocationInfo 
+                  onFooter={false} 
+                  location={location} 
+                  labels={labels}
+                  addressData={location.addressData}
+                />
               </div>
             </div>
           </div>

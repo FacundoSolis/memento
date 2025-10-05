@@ -36,7 +36,7 @@ export async function generateMetadata({
     url: `${baseUrl}/${locale}`,
     alternateLocales: [
       { locale: 'en', url: `${baseUrl}/en` },
-      { locale: 'ar', url: `${baseUrl}/ar` },
+      { locale: 'es', url: `${baseUrl}/es` },
     ],
   });
 }

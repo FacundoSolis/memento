@@ -17,10 +17,10 @@ export default function AuthNotifier() {
     const deleted = params.get('account_deleted');
 
     if (confirmed) {
-      // Check if Arabic locale based on pathname
-      const isArabic = pathname.startsWith('/ar');
-      const message = isArabic
-        ? 'مرحباً! تم تأكيد بريدك الإلكتروني بنجاح.'
+      // Check if Spanish locale based on pathname
+      const isSpanish = pathname.startsWith('/es');
+      const message = isSpanish
+        ? '¡Bienvenido! Tu correo electrónico ha sido confirmado exitosamente.'
         : 'Welcome! Your email has been confirmed successfully.';
       onOpen('success', message);
 
@@ -29,9 +29,9 @@ export default function AuthNotifier() {
       router.replace(n.pathname + n.search);
     } else if (signup) {
       // Welcome message for immediate signup (no email confirmation required)
-      const isArabic = pathname.startsWith('/ar');
-      const message = isArabic
-        ? 'مرحباً! تم إنشاء حسابك بنجاح.'
+      const isSpanish = pathname.startsWith('/es');
+      const message = isSpanish
+        ? '¡Bienvenido! Tu cuenta ha sido creada exitosamente.'
         : 'Welcome! Your account has been created successfully.';
       onOpen('success', message);
 

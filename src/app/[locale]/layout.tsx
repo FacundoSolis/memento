@@ -29,7 +29,7 @@ const jostFont = Jost({
   preload: true,
 });
 
-const locales = ['en', 'ar'] as const;
+const locales = ['en', 'es'] as const;
 
 export async function generateMetadata({
   params,
@@ -95,7 +95,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+    <html lang={locale} dir="ltr">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -114,7 +114,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="scroll-smooth">
+      <body className="scroll-smooth" suppressHydrationWarning={true}>
         <AuthProvider>
           <AlertProvider>
             <div className={`${jostFont.variable} font-primary`}>
@@ -177,6 +177,12 @@ export default async function RootLayout({
               <Footer
                 classes="relative overflow-hidden translate-y-24 xl:translate-y-32 pt-64 xl:pt-72"
                 data={translatedFooterData}
+                labels={{
+                  address: messages?.Footer?.Address ?? 'Dirección',
+                  phone: messages?.Footer?.Phone ?? 'Teléfono',
+                  email: messages?.Footer?.Email ?? 'Email',
+                  followUs: messages?.Footer?.FollowUs ?? 'Síguenos',
+                }}
               />
               <Alert />
               <Suspense>

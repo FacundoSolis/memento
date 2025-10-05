@@ -5,7 +5,6 @@ import errorIcon from 'public/assets/contact/desktop/icon-error.svg';
 import * as Yup from 'yup';
 
 import { Formik, Form, Field, ErrorMessage, FormikHelpers } from 'formik';
-import { CountryCode, isValidPhoneNumber } from 'libphonenumber-js';
 import { useState } from 'react';
 import { PrimaryButton } from '@/components/base';
 import { useAlertContext } from '@/data/AlertContext';
@@ -17,20 +16,15 @@ export interface ContactInputsProps {
   message: string;
   phone: string;
   button?: string;
+  placeholders?: {
+    name: string;
+    email: string;
+    phone: string;
+    message: string;
+  };
 }
 
-const avaliableCountryLisr = [
-  { value: 'EG', label: 'Egypt' },
-  { value: 'US', label: 'United States' },
-  { value: 'Uk', label: 'United Kingdom' },
-  { value: 'CA', label: 'Canada' },
-  { value: 'AU', label: 'Australia' },
-  { value: 'MX', label: 'Mexico' },
-  { value: 'AR', label: 'Argentina' },
-  { value: 'BR', label: 'Brazil' },
-];
 export function ContactForm({ formInputs }: { formInputs: ContactInputsProps }) {
-  const [country, setCountry] = useState<CountryCode>('EG');
   const { onOpen } = useAlertContext();
 
   const ContactFormSchema = Yup.object().shape({
@@ -38,12 +32,7 @@ export function ContactForm({ formInputs }: { formInputs: ContactInputsProps }) 
     email: Yup.string().email('Invalid email address').required('Email is required'),
     message: Yup.string().min(20).max(200).required('Message is required'),
     phone: Yup.string()
-      .test('Valid phone number', 'Invalid Phone number', (value) => {
-        if (!value) return false;
-        const phoneNumber = value.replace(/[^\d]/g, '');
-        if (!isValidPhoneNumber(phoneNumber, country)) return false;
-        return true;
-      })
+      .matches(/^[\+]?[0-9\s\-\(\)]{7,15}$/, 'Invalid phone number format')
       .required('Phone number is required'),
   });
 
@@ -52,13 +41,17 @@ export function ContactForm({ formInputs }: { formInputs: ContactInputsProps }) 
     { setSubmitting }: FormikHelpers<ContactInputsProps>,
   ) => {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const success = await postContactMessage();
-      console.log(success);
-      if (success) onOpen('success', 'Thank you for your message! We will be in touch soon.');
+      console.log('Sending contact form with values:', values);
+      const success = await postContactMessage(values);
+      console.log('Form submission result:', success);
+      if (success) {
+        onOpen('success', 'Thank you for your message! We will be in touch soon.');
+      } else {
+        onOpen('error', 'Oops! Something went wrong. Please try again later.');
+      }
       setSubmitting(false);
     } catch (error) {
-      console.error(error);
+      console.error('Form submission error:', error);
       onOpen('error', 'Oops! Something went wrong. Please try again later.');
       setSubmitting(false);
     }
@@ -84,7 +77,7 @@ export function ContactForm({ formInputs }: { formInputs: ContactInputsProps }) 
               type="text"
               name="name"
               id="name"
-              placeholder={'John Doe'}
+              placeholder={formInputs.placeholders?.name || 'John Doe'}
             />
             <ErrorMessageWrapper input="name" />
           </InputControl>
@@ -99,7 +92,7 @@ export function ContactForm({ formInputs }: { formInputs: ContactInputsProps }) 
               type="email"
               name="email"
               id="email"
-              placeholder={'john@gmail.com'}
+              placeholder={formInputs.placeholders?.email || 'john@gmail.com'}
             />
             <ErrorMessageWrapper input="email" />
           </InputControl>
@@ -109,27 +102,13 @@ export function ContactForm({ formInputs }: { formInputs: ContactInputsProps }) 
               {formInputs.phone}
             </label>
 
-            <select
-              className="h-full bg-transparent text-white focus:outline-none  focus:border-white"
-              name="country"
-              id="country"
-              value={country}
-              onChange={(e) => setCountry(e.target.value as CountryCode)}
-            >
-              {avaliableCountryLisr.map((c) => (
-                <option className="text-dark-grey" key={c.value} value={c.value}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-
             <Field
               className={` h-5 bg-transparent text-white  border-b-2 border-transparent focus:outline-none  focus:border-white placeholder:text-white/60 placeholder:italic 
               ${validateInput('phone', getFieldMeta) && 'border-white'}`}
               type="text"
               name="phone"
               id="phone"
-              placeholder={'+1 202-555-0134'}
+              placeholder={formInputs.placeholders?.phone || '+34 600 123 456'}
             />
             <ErrorMessageWrapper input="phone" />
           </InputControl>
@@ -144,14 +123,14 @@ export function ContactForm({ formInputs }: { formInputs: ContactInputsProps }) 
               ${validateInput('message', getFieldMeta) && 'border-white'}`}
               id="message"
               name="message"
-              placeholder={'How can we help you?'}
+              placeholder={formInputs.placeholders?.message || '¿Cómo podemos ayudarte?'}
               cols={10}
               rows={10}
             />
             <ErrorMessageWrapper input="message" />
           </InputControl>
 
-          <PrimaryButton onLight={false} classes={'ml-auto px-12'}>
+          <PrimaryButton onLight={false} classes={'ml-auto px-12'} type="submit">
             {isSubmitting ? 'Sending...' : formInputs.button}
           </PrimaryButton>
         </Form>

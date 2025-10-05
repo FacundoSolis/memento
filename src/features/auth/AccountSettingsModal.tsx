@@ -248,9 +248,9 @@ export default function AccountSettingsModal({
       // Show success message
       const currentPath = window.location.pathname;
       const url = new URL(window.location.href);
-      const isArabic = currentPath.startsWith('/ar');
-      const successMessage = isArabic
-        ? 'تم حذف حسابك بنجاح.'
+      const isSpanish = currentPath.startsWith('/es');
+      const successMessage = isSpanish
+        ? 'Tu cuenta ha sido eliminada exitosamente.'
         : 'Your account has been deleted successfully.';
       url.searchParams.set('account_deleted', encodeURIComponent(successMessage));
       window.history.replaceState({}, '', url);

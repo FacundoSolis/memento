@@ -4,7 +4,5 @@ export interface LocationData {
   fullAddress: string;
   phone: string;
   email: string;
-  mapImageTab: any;
-  mapImageDesk: any;
   image: any;
 }

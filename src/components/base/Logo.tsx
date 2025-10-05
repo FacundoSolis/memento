@@ -14,7 +14,7 @@ export function Logo({
     <>
       <figure className={`flex items-center ${wrapperClasses}`}>
         <Image
-          className={`object-cover max-w-[202px] max-h-[27px] ${className}`}
+          className={`object-cover max-w-[180px] max-h-[35px] ${className}`}
           src={logoSrc}
           alt={'logo img'}
           priority

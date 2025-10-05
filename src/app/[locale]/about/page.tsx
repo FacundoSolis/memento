@@ -35,7 +35,7 @@ export async function generateMetadata({
     url: `${baseUrl}/${locale}/about`,
     alternateLocales: [
       { locale: 'en', url: `${baseUrl}/en/about` },
-      { locale: 'ar', url: `${baseUrl}/ar/about` },
+      { locale: 'es', url: `${baseUrl}/es/about` },
     ],
   });
 }
@@ -117,17 +117,30 @@ export default async function About({ params }: { params: Promise<{ locale: stri
 
       <Section>
         <div className="container">
-          <div
-            className="col-start-2 col-span-10 flex flex-col gap-8
-            xl:col-start-0 xl:col-span-12 xl:flex-row xl:gap-36 xl:justify-center"
-          >
-            {translatedLocations.map((location) => (
-              <LocationItem
-                key={location.country}
-                location={location}
-                seeLocationText={messages?.Locations?.SeeLocation ?? 'SEE LOCATION'}
-              />
-            ))}
+          <div className="col-start-2 col-span-10 xl:col-start-0 xl:col-span-12">
+            {/* Section heading */}
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-black mb-4">
+                {messages?.Locations?.Heading ?? 'Our Locations'}
+              </h2>
+              <p className="text-gray-600 max-w-2xl mx-auto">
+                {locale === 'es' 
+                  ? 'Visítanos en cualquiera de nuestras oficinas para conocer más sobre nuestros servicios y cómo podemos ayudarte.'
+                  : 'Visit us at any of our offices to learn more about our services and how we can help you.'
+                }
+              </p>
+            </div>
+
+            {/* Locations grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 xl:gap-12 max-w-4xl mx-auto">
+              {translatedLocations.map((location) => (
+                <LocationItem
+                  key={location.country}
+                  location={location}
+                  seeLocationText={messages?.Locations?.SeeLocation ?? 'SEE LOCATION'}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </Section>

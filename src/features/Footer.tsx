@@ -2,8 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { LocationInfo, Logo, PrimaryButton } from '@/components/base';
+import { Logo, PrimaryButton } from '@/components/base';
 import { Section } from '@/components/layout';
+import { ourLocations } from '@/data/global';
 
 interface FooterData {
   orderProject: {
@@ -30,7 +31,25 @@ interface FooterData {
   footerCopyright: string;
 }
 
-export default function Footer({ data, classes }: { data: FooterData; classes: string }) {
+export default function Footer({ 
+  data, 
+  classes, 
+  labels = { 
+    address: 'Dirección', 
+    phone: 'Teléfono', 
+    email: 'Email', 
+    followUs: 'Síguenos' 
+  } 
+}: { 
+  data: FooterData; 
+  classes: string;
+  labels?: {
+    address: string;
+    phone: string;
+    email: string;
+    followUs: string;
+  };
+}) {
   const { orderProject, logoSrc, navListItems, mainLocation, socialMediaIcons, footerCopyright } =
     data;
 
@@ -74,62 +93,99 @@ export default function Footer({ data, classes }: { data: FooterData; classes: s
       </Section>
 
       <Section className="bg-black">
-        <div className=" container relative pb-16 pt-60 xl:pt-32">
-          <div className="col-start-2 col-span-10  flex flex-col gap-12 xl:col-start-0 xl:col-span-12">
-            <div
-              className="flex flex-col items-center gap-8 xl:gap-12 text-white
-              relative md:flex-row md:justify-between pb-12"
-            >
+        <div className="container relative pb-12 pt-60 xl:pt-32">
+          <div className="col-start-2 col-span-10 flex flex-col gap-8 xl:col-start-0 xl:col-span-12">
+            {/* Header section with logo and navigation */}
+            <div className="flex flex-col items-center gap-8 text-white relative md:flex-row md:justify-between pb-8 border-b border-dark-grey border-opacity-50">
               <Logo logoSrc={logoSrc} />
-              <hr
-                className="w-full border-[1.5px]   border-dark-grey opacity-50
-              md:absolute bottom-0"
-              />
-              <ul className="flex flex-col items-center gap-8 xl:gap-12 md:flex-row">
-                {navListItems.map((item, index) => {
-                  // Map to correct English URLs regardless of translated text
-                  let itemLink: string;
-                  if (index === 0 || item === 'Our Company' || item === 'شركتنا') {
-                    itemLink = '/about';
-                  } else if (index === 1 || item === 'Locations' || item === 'المواقع') {
-                    itemLink = '/locations';
-                  } else if (index === 2 || item === 'Contact' || item === 'اتصل بنا') {
-                    itemLink = '/contact';
-                  } else {
-                    itemLink = `/${item.toLowerCase().replace(' ', '-')}`;
-                  }
+              <nav>
+                <ul className="flex flex-col items-center gap-6 md:flex-row md:gap-8">
+                  {navListItems.map((item, index) => {
+                    // Map to correct English URLs regardless of translated text
+                    let itemLink: string;
+                    if (index === 0 || item === 'Our Company' || item === 'شركتنا') {
+                      itemLink = '/about';
+                    } else if (index === 1 || item === 'Locations' || item === 'المواقع') {
+                      itemLink = '/locations';
+                    } else if (index === 2 || item === 'Contact' || item === 'اتصل بنا') {
+                      itemLink = '/contact';
+                    } else {
+                      itemLink = `/${item.toLowerCase().replace(' ', '-')}`;
+                    }
 
-                  return (
-                    <li key={index}>
-                      <Link
-                        href={itemLink}
-                        className={`text-xs text-center tracking-[2px] uppercase`}
-                      >
-                        {item}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+                    return (
+                      <li key={index}>
+                        <Link
+                          href={itemLink}
+                          className="text-sm text-center tracking-[2px] uppercase text-white hover:text-primary-default transition-colors duration-300"
+                        >
+                          {item}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
             </div>
 
-            <div className="flex flex-col items-center gap-8 md:gap-0 md:justify-between md:flex-row">
-              <div
-                className="flex flex-col items-center gap-8 lg:flex-1 md:gap-0 
-                md:flex-row md:justify-between"
-              >
-                <LocationInfo location={mainLocation} onFooter />
+            {/* Contact and locations section */}
+            <div className="flex flex-col gap-8">
+              {/* Locations and contact grid */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {/* Salamanca */}
+                <div className="flex flex-col items-center md:items-start gap-3">
+                  <h5 className="text-primary-default text-base font-semibold tracking-[1px] uppercase">
+                    {ourLocations[0].officeName}
+                  </h5>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]">{labels.address}</p>
+                    <p className="text-white text-sm">{ourLocations[0].fullAddress}</p>
+                    <p className="text-white text-sm">{ourLocations[0].officeName}, {ourLocations[0].country}</p>
+                  </div>
+                </div>
+
+                {/* Las Palmas */}
+                <div className="flex flex-col items-center md:items-start gap-3">
+                  <h5 className="text-primary-default text-base font-semibold tracking-[1px] uppercase">
+                    Las Palmas
+                  </h5>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]">{labels.address}</p>
+                    <p className="text-white text-sm">{ourLocations[1].fullAddress}</p>
+                    <p className="text-white text-sm">{ourLocations[1].officeName}, {ourLocations[1].country}</p>
+                  </div>
+                </div>
+
+                {/* Contact (shared for both locations) */}
+                <div className="flex flex-col items-center md:items-start gap-3">
+                  <h5 className="text-primary-default text-base font-semibold tracking-[1px] uppercase">
+                    Contacto
+                  </h5>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]">{labels.phone}</p>
+                    <p className="text-white text-sm">{ourLocations[0].phone}</p>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-white/70 text-xs font-medium uppercase tracking-[1px]">{labels.email}</p>
+                    <p className="text-white text-sm break-all">{ourLocations[0].email}</p>
+                  </div>
+                </div>
               </div>
 
-              <div className="lg:flex-1 h-full flex flex-col items-center gap-6 lg:justify-end lg:items-end">
-                <ul className="flex flex-row gap-6">
+              {/* Social Media - centered */}
+              <div className="flex flex-col items-center gap-4 pt-6 border-t border-dark-grey border-opacity-30">
+                <h4 className="text-white text-sm tracking-[2px] uppercase">{labels.followUs}</h4>
+                <ul className="flex flex-row gap-3">
                   {socialMediaIcons.map((icon, index) => (
                     <li key={index}>
-                      <Link href={icon.link}>
+                      <Link 
+                        href={icon.link}
+                        className="block p-2 hover:bg-primary-default rounded-full transition-colors duration-300"
+                      >
                         <Image
                           src={icon.iconSrc}
-                          width={24}
-                          height={24}
+                          width={18}
+                          height={18}
                           alt={icon.altText}
                           priority
                         />
@@ -137,13 +193,14 @@ export default function Footer({ data, classes }: { data: FooterData; classes: s
                     </li>
                   ))}
                 </ul>
-
-                <div className="flex flex-1 flex-col items-center justify-center text-center gap-8 max-w-[225px]">
-                  <p className="text-xs leading-6 tracking-tight text-light-grey">
-                    {footerCopyright}
-                  </p>
-                </div>
               </div>
+            </div>
+
+            {/* Copyright */}
+            <div className="text-center pt-6 border-t border-dark-grey border-opacity-50">
+              <p className="text-xs leading-6 tracking-tight text-light-grey">
+                {footerCopyright}
+              </p>
             </div>
           </div>
         </div>

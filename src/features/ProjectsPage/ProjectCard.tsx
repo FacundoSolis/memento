@@ -3,29 +3,38 @@ import Image from 'next/image';
 
 export function ProjectCard({ project }: { project: any }) {
   return (
-    <div
-      className="flex flex-col justify-center items-center bg-primary-default/10 rounded-xl
-      group  hover:bg-primary-default trnsition-all duration-300 
-      md:flex-row xl:flex-col"
-    >
-      <figure className="w-full h-auto md:flex-1">
+    <div className="bg-primary-default/10 rounded-xl group hover:bg-primary-default transition-all duration-300 overflow-hidden">
+      {/* Imagen */}
+      <div className="w-full h-[320px] flex justify-center items-center overflow-hidden">
         <Image
-          className="rounded-t-xl w-full max-w-full h-auto min-h-[320px] xl:max-w-[350px]"
+          className="w-full h-full object-cover"
           src={project.image}
           alt={project.imageAlt}
           priority
-          width={350}
-          height={320}
+          width={700}
+          height={640}
+          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
         />
-      </figure>
-
-      <div className="flex flex-col gap-6 justify-center px-3 py-8  md:flex-1 md:items-center hover:group-last:text-white">
-        <h3 className="text-primary-default group-hover:text-white font-semibold uppercase text-lg text-center tracking-[5px]">
+      </div>
+      
+      {/* Contenido */}
+      <div className="p-6 h-[160px] flex flex-col justify-center items-center text-center">
+        <h3 className="text-primary-default group-hover:text-white font-semibold uppercase text-lg tracking-[5px] mb-4">
           {project.title}
         </h3>
-        <p className="text-black group-hover:text-white text-center max-w-[250px]">
+        <p className="text-black group-hover:text-white text-sm leading-relaxed max-w-[250px]">
           {project.description}
         </p>
+        {project.link && (
+          <a 
+            href={project.link} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-primary-default group-hover:text-white font-medium underline hover:no-underline transition-all duration-300 mt-3"
+          >
+            Ver sitio web
+          </a>
+        )}
       </div>
     </div>
   );

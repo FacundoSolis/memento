@@ -12,21 +12,38 @@ export default async function Locations({ params }: { params: Promise<{ locale: 
 
   // Translate locations data
   const translatedLocations = ourLocations.map((location) => {
-    const locationKey = location.country; // 'Canada', 'Australia', 'United Kingdom'
+    const locationKey = location.officeName; // Use officeName as key: 'Salamanca', 'Las Palmas de Gran Canaria'
+    const locationData = messages?.Locations?.[locationKey];
+    
     return {
       ...location,
-      country: messages?.Locations?.[locationKey]?.Title ?? location.country,
-      fullAddress:
-        `${messages?.Locations?.[locationKey]?.Address1 ?? ''} ${
-          messages?.Locations?.[locationKey]?.Address2 ?? ''
-        }`.trim() || location.fullAddress,
+      fullAddress: locationData ? 
+        `${locationData.Address1} ${locationData.Address2}`.trim() : 
+        location.fullAddress,
+      phone: locationData?.Phone ?? location.phone,
+      email: locationData?.Email ?? location.email,
+      // Add separated address data
+      addressData: locationData ? {
+        street: locationData.Address1,
+        city: locationData.Address2
+      } : undefined
     };
   });
 
+  const labels = {
+    address: messages?.Locations?.Address ?? 'Dirección',
+    contact: messages?.Locations?.Contact ?? 'Contacto'
+  };
+
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-12 py-8 md:gap-16 md:py-12">
       {translatedLocations.map((location: LocationData, index) => (
-        <Location key={location.country} location={location} index={index} />
+        <Location 
+          key={`${location.country}-${location.officeName}`} 
+          location={location} 
+          index={index}
+          labels={labels}
+        />
       ))}
     </div>
   );

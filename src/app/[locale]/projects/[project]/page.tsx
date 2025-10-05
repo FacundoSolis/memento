@@ -67,7 +67,7 @@ export async function generateMetadata({
     type: 'article',
     alternateLocales: [
       { locale: 'en', url: `${baseUrl}/en/projects/${project.id}` },
-      { locale: 'ar', url: `${baseUrl}/ar/projects/${project.id}` },
+      { locale: 'es', url: `${baseUrl}/es/projects/${project.id}` },
     ],
     publishedTime: '2024-01-01T00:00:00.000Z',
     modifiedTime: new Date().toISOString(),
@@ -132,18 +132,41 @@ export default async function Page({
         const translatedProjects = project.projects.map((proj) => {
           // Map project titles to translation keys
           let translationKey = proj.title;
+          let titleKey = proj.title;
 
           // Handle special cases where title doesn't match translation key
-          if (proj.title === 'Tim Brown') {
+          if (proj.title === 'Tim Brown' || proj.title === 'Change') {
             translationKey = 'Change';
+            titleKey = 'ChangeTitle';
           } else if (proj.title === 'Boxed Water') {
             translationKey = 'BoxedWater';
+            titleKey = 'BoxedWaterTitle';
           } else if (proj.title === 'Science!') {
             translationKey = 'Science';
+            titleKey = 'ScienceTitle';
+          } else if (proj.title === 'Bookly') {
+            translationKey = 'Bookly';
+            titleKey = 'BooklyTitle';
+          } else if (proj.title === 'Fit') {
+            translationKey = 'Fit';
+            titleKey = 'FitTitle';
+          } else if (proj.title === 'ShopMe') {
+            translationKey = 'ShopMe';
+            titleKey = 'ShopMeTitle';
+          } else if (proj.title === 'Eatify') {
+            translationKey = 'Eatify';
+            titleKey = 'EatifyTitle';
+          } else if (proj.title === 'MindBox') {
+            translationKey = 'MindBox';
+            titleKey = 'MindBoxTitle';
+          } else if (proj.title === 'Voyago') {
+            translationKey = 'Voyago';
+            titleKey = 'VoyagoTitle';
           }
 
           return {
             ...proj,
+            title: messages?.Projects?.[projectKey]?.[titleKey] ?? proj.title,
             description: messages?.Projects?.[projectKey]?.[translationKey] ?? proj.description,
           };
         });
@@ -169,8 +192,8 @@ export default async function Page({
             <Section>
               <div className="container">
                 <div
-                  className="col-start-2 col-span-10 flex flex-col gap-8
-                  xl:col-start-0 xl:col-span-12 xl:flex-row xl:flex-wrap xl:gap-4"
+                  className="col-start-2 col-span-10 grid grid-cols-1 gap-8
+                  md:grid-cols-2 xl:col-start-0 xl:col-span-12 xl:grid-cols-3 xl:gap-6"
                 >
                   {translatedProjects.map((projectInfo: any) => (
                     <ProjectCard key={projectInfo.title} project={projectInfo} />

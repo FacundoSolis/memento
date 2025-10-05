@@ -2,155 +2,169 @@
   "Common": {
     "Language": "Language",
     "English": "English",
-    "Arabic": "Arabic"
+    "Spanish": "Spanish"
   },
   "Header": {
     "Nav": {
-      "OurCompany": "Our Company",
+      "OurCompany": "Our Agency",
       "Locations": "Locations",
       "Contact": "Contact"
     },
     "CTA": {
       "SignIn": "Sign in",
-      "SignUp": "Sign up",
+      "SignUp": "Create account",
       "SignOut": "Sign out",
-      "Account": "Account"
+      "Account": "My account"
     }
   },
   "Home": {
     "Hero": {
-      "Heading": "Award-winning custom designs and digital branding solutions",
-      "Description": "With over 10 years in the industry, we are experienced in creating fully responsive websites, app design, and engaging brand experiences. Find out more about our services.",
-      "Button": "Learn More"
+      "Heading": "We design websites that sell, not just look good.",
+      "Description": "At Memento we transform ordinary pages into digital experiences that build trust, position your brand and convert visits into customers. Every detail is designed to achieve real results.",
+      "Button": "Discover how we do it"
     },
     "Services": {
-      "WebDesign": "Web Design",
+      "WebDesign": "Strategic Web Design",
       "AppDesign": "App Design",
-      "GraphicDesign": "Graphic Design",
+      "GraphicDesign": "Branding & Visual Content",
       "Projects": "Projects"
     },
     "Values": {
       "Passionate": {
-        "Title": "Passionate",
-        "Description": "Each project starts with an in-depth brand research to ensure we only create products that serve a purpose. We merge art, design, and technology into exciting new solutions."
+        "Title": "Strategy with purpose",
+        "Description": "Every website is born from a clear idea: to help you sell more and communicate better. We don't design for aesthetics, but to achieve concrete objectives."
       },
       "Resourceful": {
-        "Title": "Resourceful",
-        "Description": "Everything that we do has a strategic purpose. We use an agile approach in all of our projects and value customer collaboration. It guarantees superior results."
+        "Title": "Measurable results",
+        "Description": "We apply an agile, data-driven methodology to create projects that connect with your audience and grow your business."
       },
       "Friendly": {
-        "Title": "Friendly",
-        "Description": "We are a group of enthusiastic folks who know how to put people first. Our success depends on our customers, and we strive to give them the best experience a company can provide."
+        "Title": "Close and human",
+        "Description": "We believe in building real relationships with our clients. We accompany you every step of the way so you feel your project as much yours as ours."
       }
     }
   },
   "TopBar": {
     "SignIn": "Sign in",
-    "SignUp": "Sign up",
+    "SignUp": "Create account",
     "SignOut": "Sign out",
-    "Account": "Account"
+    "Account": "My account"
   },
   "Auth": {
     "Email": "Email",
     "Password": "Password",
-    "ConfirmPassword": "Confirm Password",
+    "ConfirmPassword": "Confirm password",
     "Cancel": "Cancel",
     "PleaseWait": "Please wait…",
-    "CreateAccount": "Create Account",
+    "CreateAccount": "Create account",
     "SigningIn": "Signing in…",
     "CreatingAccount": "Creating account…"
   },
   "Contact": {
-    "Heading": "Contact Us",
-    "Description": "Ready to take it to the next level? Let's talk about your project or idea and find out how we can help your business grow. If you are looking for unique digital experiences that's relatable to your users, drop us a line.",
+    "Heading": "Let's talk about your project",
+    "Description": "Ready to take your brand to the next level? Tell us your idea and we'll help you turn it into a digital strategy that attracts, connects and sells. At Memento, we create websites with purpose.",
     "Form": {
       "Name": "Name",
       "Email": "Email Address",
       "Phone": "Phone",
       "Message": "Message",
-      "Submit": "Submit"
+      "Submit": "Submit",
+      "Placeholders": {
+        "Name": "John Doe",
+        "Email": "john@gmail.com",
+        "Phone": "+34 600 123 456",
+        "Message": "How can we help you?"
+      }
     }
   },
   "About": {
     "Hero": {
-      "Heading": "About Us",
-      "Description": "Founded in 2010, we are a creative agency that produces lasting results for our clients. We've partnered with many startups, corporations, and nonprofits alike to craft designs that make real impact. We're always looking forward to creating brands, products, and digital experiences that connect with our clients' audiences."
+      "Heading": "About Memento",
+      "Description": "We are a digital agency that combines design, strategy and psychology to create websites that convert. We help brands communicate their value, connect with their audience and grow sustainably."
     },
     "WorldClassTalent": {
-      "Title": "World-class talent",
-      "Description": "We are a crew of strategists, problem-solvers, and technologists. Every design is thoughtfully crafted from concept to launch, ensuring success in its given market. We are constantly updating our skills in a myriad of platforms."
+      "Title": "Creative and strategic team",
+      "Description": "We are designers, developers and strategists passionate about detail. Every project is built from research and intention: what message it should convey and what action it should provoke."
     },
     "RealDeal": {
-      "Title": "The real deal",
-      "Description": "As strategic partners in our clients' businesses, we are ready to take on any challenge as our own. Solving real problems require empathy and collaboration, and we strive to bring a fresh perspective to every opportunity."
+      "Title": "Real commitment",
+      "Description": "We get involved as part of your team. We understand your goals, your challenges and build solutions that generate impact and measurable results."
     }
   },
   "Locations": {
-    "Heading": "Our Locations",
-    "SeeLocation": "SEE LOCATION",
-    "Canada": {
-      "Title": "Canada",
-      "Address1": "3886 Wellington Street",
-      "Address2": "Toronto, Ontario M9C 3J5",
-      "Phone": "+1 253-863-8967",
-      "Email": "contact@designo.co"
+    "Heading": "Our locations",
+    "SeeLocation": "See location",
+    "Address": "Address",
+    "Contact": "Contact",
+    "Salamanca": {
+      "Title": "Salamanca",
+      "Address1": "Calle Viilalar 6",
+      "Address2": "Salamanca, Spain",
+      "Phone": "+34 601235967",
+      "Email": "mementoinfodesign@gmail.com"
     },
-    "Australia": {
-      "Title": "Australia",
-      "Address1": "19 Balonne Street",
-      "Address2": "New South Wales 2443",
-      "Phone": "(02) 6720 9092",
-      "Email": "contact@designo.au"
-    },
-    "UK": {
-      "Title": "United Kingdom",
-      "Address1": "13 Colorado Way",
-      "Address2": "Rhyd-y-fro SA8 9GA",
-      "Phone": "078 3115 1400",
-      "Email": "contact@designo.uk"
+    "Las Palmas de Gran Canaria": {
+      "Title": "Las Palmas de Gran Canaria",
+      "Address1": "Calle Albareda 77",
+      "Address2": "Las Palmas, Spain",
+      "Phone": "+34 601235967",
+      "Email": "mementoinfodesign@gmail.com"
     }
   },
   "Projects": {
-    "ViewProject": "View Project",
+    "ViewProject": "View project",
     "Projects": "Projects",
     "WebDesign": {
       "Title": "Web Design",
-      "Description": "We build websites that serve as powerful marketing tools and bring memorable brand experiences.",
-      "Express": "A multi-carrier shipping website for ecommerce businesses",
-      "Transfer": "Site for low-cost money transfers and sending money within seconds",
-      "Photon": "A state-of-the-art music player with high-resolution audio and DSP effects",
-      "Builder": "Connects users with local contractors based on their location",
-      "Blogr": "Blogr is a platform for creating an online blog or publication",
-      "Camp": "Get expert training in coding, data, design, and digital marketing"
+      "Description": "We create sites that inspire trust and convert visits into opportunities. Attractive design with strategic structure.",
+      "Iroko Restaurante": "Modern Mediterranean restaurant website with elegant design and online reservation system",
+      "Koma Sushi": "Contemporary sushi restaurant website featuring menu showcase and delivery platform",
+      "Can Gavella": "Beachfront restaurant website showcasing Mediterranean cuisine and seaside dining experience",
+      "Gtp Lux": "Luxury yacht booking app where you can reserve premium boats directly from the website",
+      "Esimplanner": "Global eSIM platform offering instant connectivity solutions for worldwide travelers",
+      "Enjoy Grupo": "Restaurant and bar group website featuring multiple venues and entertainment experiences"
     },
     "AppDesign": {
       "Title": "App Design",
-      "Description": "Our mobile designs bring intuitive digital solutions to your customers right at their fingertips.",
-      "Airfilter": "Solving the problem of poor indoor air quality by filtering the air",
-      "Eyecam": "Product that lets you edit your favorite photos and videos at any time",
-      "Faceit": "Get to meet your favorite internet superstar with the faceit app",
-      "Todo": "A todo app that features cloud sync with light and dark mode",
-      "Loopstudios": "A VR experience app made for Loopstudios"
+      "Description": "We design intuitive, modern mobile experiences aligned with your brand's objectives.",
+      "Bookly": "Smart booking app that puts your time under control with instant reservations",
+      "Fit": "Fitness and wellness app that helps you train, eat, and progress your way",
+      "ShopMe": "Personalized shopping app that lets you buy what inspires you with frictionless experience",
+      "Eatify": "Food delivery app that brings your favorite meals without waiting",
+      "MindBox": "Productivity app that organizes your ideas and frees your mind",
+      "Voyago": "Travel app that helps you discover life-changing experiences and travel differently",
+      "BooklyTitle": "Bookly",
+      "FitTitle": "Fit",
+      "ShopMeTitle": "ShopMe",
+      "EatifyTitle": "Eatify",
+      "MindBoxTitle": "MindBox",
+      "VoyagoTitle": "Voyago"
     },
     "GraphicDesign": {
-      "Title": "Graphic Design",
-      "Description": "We deliver eye-catching branding materials that are tailored to meet your business objectives.",
-      "Change": "A book cover designed for Tim Brown's new release, 'Change'",
-      "BoxedWater": "A simple packaging concept made for Boxed Water",
-      "Science": "A poster made in collaboration with the Federal Art Project"
+      "Title": "Graphic Design and Branding",
+      "Description": "We create coherent and memorable visual identities that position your brand and communicate its essence.",
+      "Change": "Book cover designed for 'Change', by Tim Brown",
+      "BoxedWater": "Minimalist packaging concept for Boxed Water",
+      "Science": "Collaborative poster created together with the Art and Science project",
+      "ChangeTitle": "Change",
+      "BoxedWaterTitle": "Boxed Water",
+      "ScienceTitle": "Science!"
     }
   },
   "Footer": {
     "CTA": {
       "Heading": "Let's talk about your project",
-      "Description": "Ready to take it to the next level? Contact us today and find out how our expertise can help your business grow.",
-      "Button": "Get in touch"
+      "Description": "We want to help you create a website that represents you and sells for you. Tell us your idea and we'll show you how to turn it into results.",
+      "Button": "Contact now"
     },
-    "Address1": "Designo Central Office",
-    "Address2": "3886 Wellington Street",
-    "Address3": "Toronto, Ontario M9C 3J5",
-    "Contact": "Contact Us (Central Office)",
-    "Phone": "+1 253-863-8967",
-    "Email": "contact@designo.co"
+    "Address": "Address",
+    "Phone": "Phone",
+    "Email": "Email", 
+    "FollowUs": "Follow Us",
+    "Address1": "Memento Central Office",
+    "Address2": "Calle Mayor 45",
+    "Address3": "Madrid, Spain",
+    "Contact": "Contact (Central Office)",
+    "ContactTitle": "Contact"
   }
 }

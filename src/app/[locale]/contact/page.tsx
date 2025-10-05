@@ -31,7 +31,7 @@ export async function generateMetadata({
     url: `${baseUrl}/${locale}/contact`,
     alternateLocales: [
       { locale: 'en', url: `${baseUrl}/en/contact` },
-      { locale: 'ar', url: `${baseUrl}/ar/contact` },
+      { locale: 'es', url: `${baseUrl}/es/contact` },
     ],
   });
 }
@@ -47,6 +47,12 @@ export default async function Contact({ params }: { params: Promise<{ locale: st
     phone: messages?.Contact?.Form?.Phone ?? baseContactData.formInputs.phone,
     message: messages?.Contact?.Form?.Message ?? baseContactData.formInputs.message,
     button: messages?.Contact?.Form?.Submit ?? baseContactData.formInputs.button,
+    placeholders: {
+      name: messages?.Contact?.Form?.Placeholders?.Name ?? 'Juan Pérez',
+      email: messages?.Contact?.Form?.Placeholders?.Email ?? 'juan@gmail.com',
+      phone: messages?.Contact?.Form?.Placeholders?.Phone ?? '+34 600 123 456',
+      message: messages?.Contact?.Form?.Placeholders?.Message ?? '¿Cómo podemos ayudarte?',
+    },
   } as const;
 
   // Translate locations data
@@ -89,7 +95,7 @@ export default async function Contact({ params }: { params: Promise<{ locale: st
           >
             {translatedLocations.map((location) => (
               <LocationItem
-                key={location.country}
+                key={location.officeName}
                 location={location}
                 seeLocationText={messages?.Locations?.SeeLocation ?? 'SEE LOCATION'}
               />

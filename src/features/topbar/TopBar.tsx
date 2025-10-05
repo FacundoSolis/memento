@@ -33,9 +33,9 @@ export default function TopBar({
   const router = useRouter();
   const pathname = usePathname();
 
-  function switchLocale(nextLocale: 'en' | 'ar') {
+  function switchLocale(nextLocale: 'en' | 'es') {
     const parts = pathname.split('/');
-    if (parts[1] === 'en' || parts[1] === 'ar') {
+    if (parts[1] === 'en' || parts[1] === 'es') {
       parts[1] = nextLocale;
     } else {
       parts.splice(1, 0, nextLocale);
@@ -44,7 +44,7 @@ export default function TopBar({
     router.push(nextPath);
   }
 
-  const currentLocale = pathname.startsWith('/ar') ? 'ar' : 'en';
+  const currentLocale = pathname.startsWith('/es') ? 'es' : 'en';
 
   return (
     <header className="w-full bg-white border-b border-gray-200">
@@ -94,15 +94,15 @@ export default function TopBar({
                 EN
               </button>
               <button
-                onClick={() => switchLocale('ar')}
+                onClick={() => switchLocale('es')}
                 className={`px-3 py-1 text-xs uppercase tracking-[2px] transition-colors ${
-                  currentLocale === 'ar'
+                  currentLocale === 'es'
                     ? 'bg-primary-default text-white'
                     : 'text-dark-grey hover:bg-light-grey'
                 }`}
-                aria-pressed={currentLocale === 'ar'}
+                aria-pressed={currentLocale === 'es'}
               >
-                AR
+                ES
               </button>
             </div>
           </div>

@@ -9,8 +9,8 @@ interface ValueProps {
 export default function Values({ value }: { value: ValueProps }) {
   return (
     <div
-      className="relative text-black  flex flex-col items-center w-full h-auto gap-8 
-        md:flex-row xl:flex-col"
+      className="relative text-black flex flex-col items-center w-full gap-8 
+        md:flex-row xl:flex-col xl:h-[400px] xl:justify-start"
     >
       <figure className="relative rounded-full bg-gradient-to-tr from-light-grey to-white">
         <Image
@@ -23,11 +23,11 @@ export default function Values({ value }: { value: ValueProps }) {
         />
       </figure>
 
-      <div className="flex flex-col items-center gap-4 md:items-start xl:items-center xl:gap-8">
-        <h3 className="text-lg tracking-[5px] text-center uppercase md:text-start ">
+      <div className="flex flex-col items-center gap-4 md:items-start xl:items-center xl:gap-8 xl:flex-1 xl:justify-start">
+        <h3 className="text-lg tracking-[5px] text-center uppercase md:text-start xl:text-center">
           {value.heading}
         </h3>
-        <p className="text-center md:text-start md:max-w-md xl:text-center">{value.description}</p>
+        <p className="text-center md:text-start md:max-w-md xl:text-center xl:max-w-[280px]">{value.description}</p>
       </div>
     </div>
   );
