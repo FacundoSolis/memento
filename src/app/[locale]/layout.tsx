@@ -11,15 +11,12 @@ import Footer from '@/features/Footer';
 import Alert from '@/components/base/Alert';
 import { AlertProvider } from '@/data/AlertContext';
 import { footerData, logoSrc } from '@/data/global';
-import { AuthProvider } from '@/features/auth/AuthProvider';
-import { TopBar } from '@/features/topbar';
-import AuthNotifier from '@/features/auth/AuthNotifier';
+import TopBar from '@/features/topbar/TopBar';
 import {
   generateMetadata as generateSEOMetadata,
   generateOrganizationJsonLd,
   generateWebsiteJsonLd,
 } from '@/lib/seo';
-import { Suspense } from 'react';
 import { Metadata } from 'next';
 
 const jostFont = Jost({
@@ -115,34 +112,11 @@ export default async function RootLayout({
         />
       </head>
       <body className="scroll-smooth pb-20" suppressHydrationWarning={true}>
-        <AuthProvider>
-          <AlertProvider>
-            <div className={`${jostFont.variable} font-primary`}>
+        <AlertProvider>
+          <div className={`${jostFont.variable} font-primary`}>
               {/* Sticky controller manages scroll-hide/show transforms for TopBar and Header */}
               <StickyHeaderController
-                topBar={
-                  <TopBar
-                    labels={{
-                      // eslint-disable-next-line prettier/prettier
-                      signIn: messages?.TopBar?.SignIn ?? messages?.Header?.CTA?.SignIn ?? 'Sign in',
-                      // eslint-disable-next-line prettier/prettier
-                      signUp: messages?.TopBar?.SignUp ?? messages?.Header?.CTA?.SignUp ?? 'Sign up',
-                      signOut:
-                        messages?.TopBar?.SignOut ?? messages?.Header?.CTA?.SignOut ?? 'Sign out',
-                      // eslint-disable-next-line prettier/prettier
-                      account: messages?.TopBar?.Account ?? messages?.Header?.CTA?.Account ?? 'Account',
-                    }}
-                    authLabels={{
-                      email: messages?.Auth?.Email ?? 'Email',
-                      password: messages?.Auth?.Password ?? 'Password',
-                      confirmPassword: messages?.Auth?.ConfirmPassword ?? 'Confirm Password',
-                      cancel: messages?.Auth?.Cancel ?? 'Cancel',
-                      waiting: messages?.Auth?.PleaseWait ?? 'Please wait…',
-                      signingIn: messages?.Auth?.SigningIn ?? 'Signing in…',
-                      creatingAccount: messages?.Auth?.CreatingAccount ?? 'Creating account…',
-                    }}
-                  />
-                }
+                topBar={<TopBar />}
                 header={
                   <Header
                     data={{
@@ -185,12 +159,8 @@ export default async function RootLayout({
                 }}
               />
               <Alert />
-              <Suspense>
-                <AuthNotifier />
-              </Suspense>
             </div>
           </AlertProvider>
-        </AuthProvider>
         <Analytics />
         <SpeedInsights />
       </body>

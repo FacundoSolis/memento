@@ -89,30 +89,17 @@ export const footerData = {
   navListItems,
   mainLocation: ourLocations[0],
   socialMediaIcons: [
-    {
-      iconSrc: '/assets/shared/desktop/icon-facebook.svg',
-      altText: 'facebook',
-      link: 'https://www.facebook.com/',
-    },
-    {
-      iconSrc: '/assets/shared/desktop/icon-twitter.svg',
-      altText: 'twitter',
-      link: 'https://twitter.com/',
-    },
+    
+    
     {
       iconSrc: '/assets/shared/desktop/icon-instagram.svg',
       altText: 'instagram',
-      link: 'https://www.instagram.com/',
+      link: 'https://www.instagram.com/design.memento/',
     },
     {
-      iconSrc: '/assets/shared/desktop/icon-pinterest.svg',
-      altText: 'pinterest',
-      link: 'https://www.pinterest.com/',
-    },
-    {
-      iconSrc: '/assets/shared/desktop/icon-youtube.svg',
-      altText: 'youtube',
-      link: 'https://www.youtube.com/',
+      iconSrc: '/assets/shared/desktop/icon-email.svg',
+      altText: 'email',
+      link: 'mailto:mementoinfodesign@gmail.com',
     },
   ],
   footerCopyright: `© Memento Design 2023 - ${new Date().getFullYear()}. All rights reserved.`,
